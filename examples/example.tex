@@ -1,7 +1,8 @@
 % Beim Laden der documentclass können zwar Schrift- und Papiergröße angegeben werden, allerdings überschreibt das Paket fth-lsa
 \documentclass{scrreport}
 
-\usepackage{fth/fth-lang}
+% Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
+\usepackage{../fth/fth-lang}
 % Paket für Hebräisch und Griechisch, muss unbedingt vor den anderen Paketen geladen werden.
 % Erfordert Installation der Fonts SBL Hebrew und Greek: 
 % https://www.sbl-site.org/educational/BiblicalFonts_SBLHebrew.aspx
@@ -13,7 +14,8 @@
 % \usepackage[grk=false,syr=true]{fth-lang}.
 % Dabei sind Griechisch und Hebräisch per Default aktiviert, Targum-Aramäisch und Syrisch nicht.
 
-\usepackage{fth/fth-lsa}
+% Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
+\usepackage{../fth/fth-lsa}
 % Verfügbare Optionen für das Paket fth-lsa
 % \usepackage[bound,thesis,tre]{fth/fth-lsa}
 %      bound:  für gebundene Arbeiten (breiterer Rand)
@@ -38,10 +40,12 @@
 % zu verschiedenen Einträgen im Bibelstellenverzeichnis. Es ist also ratsam, nur einen Stil zu nutzen.
 
 
-\usepackage{fth/fth-nt-utils}
+% Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
+\usepackage{../fth/fth-nt-utils}
 % Paket mit hilfreichen Befehlen für die Arbeit an neutestamentlichen Texten, s.u. für Beispiele
 
-\usepackage[authorsc]{fth/fth-bib}
+% Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
+\usepackage[authorsc]{../fth/fth-bib}
 % Verfügbare Optionen für fth-bib 
 %     authorsc: Wenn gesetzt, wird Autor bei \citeauthor und in der Bibliographie in Small Caps
 %               (Kapitälchen) gedruckt
