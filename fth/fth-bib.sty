@@ -241,11 +241,6 @@ maxnames=2]{biblatex}
     \usebibmacro{addendum+pubstate}%
     \setunit{\bibpagerefpunct}\newblock
     \usebibmacro{pageref}%
-    \newunit\newblock
-    \iftoggle{bbx:related}
-      {\usebibmacro{related:init}%
-      \usebibmacro{related}}
-      {}%
     \usebibmacro{finentry}
 }
 
@@ -312,11 +307,6 @@ maxnames=2]{biblatex}
   \usebibmacro{addendum+pubstate}%
   \setunit{\bibpagerefpunct}\newblock
   \usebibmacro{pageref}%
-  \newunit\newblock
-  \iftoggle{bbx:related}
-    {\usebibmacro{related:init}%
-     \usebibmacro{related}}
-    {}%
   \usebibmacro{finentry}}
 
 \DeclareBibliographyDriver{online}{%
@@ -344,11 +334,6 @@ maxnames=2]{biblatex}
   \usebibmacro{chapter+pages}%
   \newunit\newblock
   \usebibmacro{addendum+pubstate}%
-  \newunit\newblock
-  \iftoggle{bbx:related}
-    {\usebibmacro{related:init}%
-     \usebibmacro{related}}
-    {}%
   \usebibmacro{finentry}}
 
 \DeclareBibliographyDriver{collection}{%
@@ -363,11 +348,6 @@ maxnames=2]{biblatex}
   \usebibmacro{chapter+pages}%
   \newunit\newblock
   \usebibmacro{addendum+pubstate}%
-  \newunit\newblock
-  \iftoggle{bbx:related}
-    {\usebibmacro{related:init}%
-     \usebibmacro{related}}
-    {}%
   \usebibmacro{finentry}
 }
 
