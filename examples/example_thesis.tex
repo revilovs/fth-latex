@@ -1,9 +1,11 @@
 % Beim Laden der documentclass können zwar Schrift- und Papiergröße angegeben werden, allerdings überschreibt das Paket fth-lsa
 \documentclass{scrreport}
 
-\usepackage[ngerman]{babel}
+% Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
+\usepackage{../fth/fth-lang}
 
-\usepackage[thesis]{fth/fth-lsa}
+% Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
+\usepackage[thesis]{../fth/fth-lsa}
 % Verfügbare Option bound für gebundene Arbeiten (breiterer Rand)
 % \usepackage[bound]{fth/fth-lsa}
 % Verfügbare Option thesis für Abschlussarbeiten (andere Titelseite und Fußnoten kapitelweise nummeriert)

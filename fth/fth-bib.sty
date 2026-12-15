@@ -161,6 +161,18 @@ maxnames=2]{biblatex}
   \newunit\newblock
 }
 
+% Bei Nachschlagewerken soll laut Leitlinien der Band ohne Komma und Bd. angegeben werden,
+% also "TRE 16" und nicht "TRE, Bd. 16"
+
+\DeclareFieldFormat[inreference]{volume}{#1} % Disable "Bd." prefix
+\newbibmacro*{booktitle+volume:inreference}{% this macro is for inreference only!
+  \newunit\newblock%
+  \printfield{booktitle}%
+  \setunit*{\addspace}% no comma here!
+  \printfield{volume}%
+  \newunit\newblock%
+}
+
 \newbibmacro*{booktitle+mvs+series}{
   \newunit\newblock
   \printfield{booktitle}%
@@ -241,11 +253,6 @@ maxnames=2]{biblatex}
     \usebibmacro{addendum+pubstate}%
     \setunit{\bibpagerefpunct}\newblock
     \usebibmacro{pageref}%
-    \newunit\newblock
-    \iftoggle{bbx:related}
-      {\usebibmacro{related:init}%
-      \usebibmacro{related}}
-      {}%
     \usebibmacro{finentry}
 }
 
@@ -312,12 +319,28 @@ maxnames=2]{biblatex}
   \usebibmacro{addendum+pubstate}%
   \setunit{\bibpagerefpunct}\newblock
   \usebibmacro{pageref}%
-  \newunit\newblock
-  \iftoggle{bbx:related}
-    {\usebibmacro{related:init}%
-     \usebibmacro{related}}
-    {}%
   \usebibmacro{finentry}}
+
+
+\DeclareBibliographyDriver{inreference}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{in:}%
+  \usebibmacro*{booktitle+volume:inreference}%
+  \newunit\newblock
+  \usebibmacro{edition+location+year}%
+  \newunit\newblock
+  \usebibmacro{chapter+pages}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \usebibmacro{finentry}
+}
 
 \DeclareBibliographyDriver{online}{%
   \usebibmacro{bibindex}%
@@ -344,14 +367,9 @@ maxnames=2]{biblatex}
   \usebibmacro{chapter+pages}%
   \newunit\newblock
   \usebibmacro{addendum+pubstate}%
-  \newunit\newblock
-  \iftoggle{bbx:related}
-    {\usebibmacro{related:init}%
-     \usebibmacro{related}}
-    {}%
   \usebibmacro{finentry}}
 
-\DeclareBibliographyDriver{collection}{%
+\DeclareBibliographyDriver{mvcollection}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
   \usebibmacro{author/editor}%
@@ -363,11 +381,6 @@ maxnames=2]{biblatex}
   \usebibmacro{chapter+pages}%
   \newunit\newblock
   \usebibmacro{addendum+pubstate}%
-  \newunit\newblock
-  \iftoggle{bbx:related}
-    {\usebibmacro{related:init}%
-     \usebibmacro{related}}
-    {}%
   \usebibmacro{finentry}
 }
 
