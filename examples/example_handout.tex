@@ -8,23 +8,47 @@
 % Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
 \usepackage{../fth/fth-lang}
 
+\usepackage{../fth/fth-handout}
+
 % Für Literatur verwenden wir "fth-bib".
 % Bei eigenen Dokumenten '../fth/' weglassen, dient hier nur zur Referenzierung im anderen Ordner
 \usepackage[authorsc]{../fth/fth-bib}
 % Hier muss der Pfad zur .bib Datei angegeben werden:
 \addbibresource{literature.bib}
 
+% Um Text zu generieren um die Seite zu füllen
+\usepackage{lipsum}
+
+% Folgende Befehle setzen die Texte für Überschrift, Kopf- und Fußzeile
+% Es gibt m.W. keine standardisierte Vorgabe, welches Element wo hingehört.
 \author{Max Mustermann}
-\title{Ein Handout}
-\subtitle{Mit sollten Sprachen \heb{ירא} und \grk{λόγος}}
+\title{Ein Handout über die Furcht des Herrn}
+\date{15.12.2026}
+\subtitle{Was bedeuten \heb{ירא} und \grk{φοβέομαι}?}
+\shorttitle{Furcht des Herrn}
+\course{BiWi-Seminar}
+\semester{WiSe 2026/27}
 
 \begin{document}
 
 \maketitle
+\makeheader % Muss explizit aufgerufen werden, damit Kopf- und Fußzeile generiert werden!
 
+\section{Forschungsfrage}
 Hier folgt der tolle Text des Handouts, inkl. Bibelstellen in Originalsprachen, z.~B. Dtn~6,13 (\heb{אֶת־יְהוָ֧ה אֱלֹהֶ֛יךָ תִּירָ֖א וְאֹתֹ֣ו תַעֲבֹ֑ד וּבִשְׁמֹ֖ו תִּשָּׁבֵֽעַ׃}).
 Es braucht natürlich auch NT, s. Mt~10,28 (\grk{Καὶ μὴ ⸀φοβεῖσθε ἀπὸ τῶν ἀποκτεννόντων τὸ σῶμα, τὴν δὲ ψυχὴν μὴ δυναμένων ἀποκτεῖναι· ⸁φοβεῖσθε δὲ μᾶλλον τὸν δυνάμενον καὶ ψυχὴν καὶ σῶμα ἀπολέσαι ἐν γεέννῃ.}).
 
+\section{Forschungsüberblick}
+\begin{itemize}
+    \item \citeauthor{fuhs} hat eine Meinung
+    \item \citeauthor{aust} haben eine andere Meinung. Die ist vielleicht zu nem völlig anderen Thema, aber das ist uns jetzt egal. Entscheidend ist, dass der Zeilenabstand bei Aufzählungen hier nicht so groß ist wie bei Arbeiten entsprechend der Leitlinien.
+\end{itemize}
+
+\section{Noch ein Gliederungspunkt}
+\lipsum
+
+\section{Fazit}
+Nach den vorangehenden Ausführungen dürfte jedem völlig klar sein, dass es genau so ist, wie es ist. So und nicht anders.
 
 
 % Zum Schluss wollen wir noch ein paar Literaturverweise angeben. Dabei kann auch \heb{} oder \grk{} im Titel verwendet werden.
