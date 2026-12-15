@@ -1,0 +1,69 @@
+% Vorlage für Handouts an der FTH. Da es hierfür kein standardisiertes,
+% vorgegebenes Format gibt, orientiert sich diese Vorlage eher an Erfahrungswerten
+% Autor: Oliver von Seydlitz
+\ProvidesPackage{fth-handout}[2026/12/14 Handout-Vorlage für die FTH]
+
+% ==================================================================
+% Rahmen am Anfang: Abhängigkeit zu KOMA-Script, makeatletter etc. *
+% ==================================================================
+% Funktioniert nur mit KOMA-Script
+\ifcsname KOMAoption\endcsname%
+\makeatletter
+
+
+% ==============
+% Seitenränder *
+% ==============
+\RequirePackage{geometry}
+\geometry{
+    left=2cm,right=2cm,top=1cm,bottom=1cm,
+    includeheadfoot
+}
+
+
+% ===========================================
+% Geringere Zeilenabstände bei Aufzählungen *
+% ===========================================
+\RequirePackage{enumitem}
+\setitemize{itemsep=0pt}
+\setenumerate{itemsep=0pt}
+
+
+% ====================
+% Kopf- und Fußzeile *
+%=====================
+% Benötigtes Paket für Einstellungen
+\RequirePackage{scrlayer-scrpage}
+
+% Variablen für Daten in Kopf und Fuß
+\newcommand{\course}[1]{\gdef\fth@course{#1}}
+\newcommand{\shorttitle}[1]{\gdef\fth@shorttitle{#1}}
+\newcommand{\semester}[1]{\gdef\fth@semester{#1}}
+
+% Befehl, um Kopf- und Fußzeile zu generieren
+\newcommand*{\fth@makeheader}{
+    \ihead*{\@author}
+    \chead*{\ifdefined\fth@shorttitle\fth@shorttitle\else\@title\fi}
+    \ohead*{\ifdefined\fth@course\fth@course\fi}
+    \ifoot*{\@date}
+    \cfoot*{\pagemark}
+    \ofoot*{\ifdefined\fth@semester\fth@semester\fi}
+
+    % Linie unter Kopf- und über Fußzeile
+    \KOMAoption{headsepline}{true}
+    \KOMAoption{footsepline}{true}
+    \KOMAoption{plainheadsepline}{true}
+    \KOMAoption{plainfootsepline}{true}
+}
+
+\newcommand{\makeheader}{\fth@makeheader}
+
+
+% ====================================================
+% Rahmen Ende: Schluss von \ifcsname und makeatother *
+% ====================================================
+\else
+\PackageError{fth-lsa}{fth-lsa needs a KOMA class!}%
+\fi
+
+\makeatother
