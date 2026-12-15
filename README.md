@@ -23,6 +23,7 @@ Das Paket `fth-lang` (und `fth-nt-utils`, das `fth-lang` benötigt) benötigt be
 Das Repository stellt verschiedene Pakete zur Verfügung. Es sollten nur diejenigen, die wirklich benötigt werden, verwendet werden:
 - `fth-lang` konfiguriert die Verwendung passender Fonts für Griechisch, Hebräisch und bei Bedarf Targum-Aramäisch und Syrisch. Es sollte als erstes geladen werden.
 - `fth-lsa` setzt die Formattierungs-Richtlinien aus den Leitlinien für schriftliche Arbeiten an der FTH (ohne Zitate) um.
+- `fth-handout` ist für Handouts gedacht. Es hat geringere Seitenränder und ermöglicht mit dem Befehl `\makeheader`, Infos wie Name der Lehrveranstaltung, Titel, Semester usw. in der Kopf- bzw. Fußzeile anzuzeigen.
 - `beamerthemeGiessen` kann für Präsentationen (`\documentclass{beamer}`) in FTH-Farben eingesetzt werden (`\usetheme{Giessen}`), siehe Beispiel.
 - `fth-bib` setzt die Richtlinien zur Formattierung von Zitaten und Literaturverzeichnis um.
 - `fth-nt-utils` stellt einige hilfreiche Befehle zur Arbeit mit neutestamentlichen Texten zur Verfügung, z.B. für Textkritik oder synoptische Vergleiche.
